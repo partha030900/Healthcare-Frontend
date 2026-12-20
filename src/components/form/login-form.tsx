@@ -3,14 +3,16 @@
 import { useForm } from "@tanstack/react-form";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "../ui/field";
+import { Field, FieldError, FieldGroup, FieldLabel, FieldSeparator } from "../ui/field";
 import { useState } from "react";
 import { Eye, EyeClosed } from "lucide-react";
 import { loginSchema } from "@/validation";
-import useLogin from "@/hooks/auth.hook";
+
 import { useRouter } from "next/navigation";
 import { toast } from "../ui/toast";
 import { Spinner } from "../ui/spinner";
+import { useLogin } from "@/hooks";
+import { GoogleLogin } from "@react-oauth/google";
 
 
 export default function LoginForm() {
@@ -53,6 +55,9 @@ export default function LoginForm() {
       })
     },
   });
+
+  const handleGoogleSuccess = () =>{}
+  const handleGoogleError =()=>{}
 
   return (
     <div className="flex flex-col gap-5">
@@ -137,6 +142,15 @@ export default function LoginForm() {
           </Button>
         </FieldGroup>
       </form>
+
+      <FieldSeparator>Or</FieldSeparator>
+
+      <GoogleLogin
+      theme="outline"
+      shape="pill"
+      text="continue_with" 
+      onSuccess={handleGoogleSuccess}
+      onError={handleGoogleError}/>
     </div>
   );
 }
