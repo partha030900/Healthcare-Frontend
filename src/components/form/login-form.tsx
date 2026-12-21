@@ -13,6 +13,7 @@ import { toast } from "../ui/toast";
 import { Spinner } from "../ui/spinner";
 import { useLogin } from "@/hooks";
 import { GoogleLogin } from "@react-oauth/google";
+import GoogleLoginComponent from "../modules/google-login/GoogleLogin";
 
 
 export default function LoginForm() {
@@ -56,8 +57,7 @@ export default function LoginForm() {
     },
   });
 
-  const handleGoogleSuccess = () =>{}
-  const handleGoogleError =()=>{}
+ 
 
   return (
     <div className="flex flex-col gap-5">
@@ -145,12 +145,7 @@ export default function LoginForm() {
 
       <FieldSeparator>Or</FieldSeparator>
 
-      <GoogleLogin
-      theme="outline"
-      shape="pill"
-      text="continue_with" 
-      onSuccess={handleGoogleSuccess}
-      onError={handleGoogleError}/>
+      <GoogleLoginComponent />
     </div>
   );
 }
