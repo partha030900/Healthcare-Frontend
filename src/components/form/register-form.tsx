@@ -37,13 +37,14 @@ export function RegisterForm() {
 
   const { mutate: registration } = useRegistration();
 
+  //Now we create the form for registration
   const form = useForm({
     defaultValues,
     validators: {
       onSubmit: patientRegistrationSchema,
     },
     onSubmit: async ({ value }) => {
-      const registrationData = {
+      const registrationData = { //* we pass this data to registration(mutate)
         name: value.name,
         email: value.email,
         password: value.password,
@@ -92,7 +93,7 @@ export function RegisterForm() {
       </div>
 
       <form
-        onSubmit={(e) => {
+        onSubmit={(e) => { //this runs when user clicks submit button & e represents the event object
           e.preventDefault();
           e.stopPropagation();
           form.handleSubmit();

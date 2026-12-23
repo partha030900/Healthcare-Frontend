@@ -1,5 +1,6 @@
 
 import apiClient from '@/lib/apiClient'
+import { RegistrationPayload } from '@/types';
 import React from 'react'
 
 export function userLogin (payload: {email:string;password:string}) {
@@ -22,6 +23,12 @@ export function userLogin (payload: {email:string;password:string}) {
  export function googleOAuth(payload:{idToken:string}){
   return apiClient("/auth/google", { method: 'POST',
     body:payload
+  })
+ }
+
+ export function userRegistration(payload:RegistrationPayload){
+  return apiClient("/auth/register", {
+    method: "POST", body: payload
   })
  }
 

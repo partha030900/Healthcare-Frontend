@@ -77,7 +77,7 @@ export default function LoginForm() {
         }}
       >
         <FieldGroup>
-          <form.Field name="email">
+          <form.Field name="email">   
             {(field) => {
               const isInvalid =
                 field.state.meta.isTouched && !field.state.meta.isValid;
