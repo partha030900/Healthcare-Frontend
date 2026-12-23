@@ -1,5 +1,5 @@
 
-import { getMe, googleOAuth, userLogin, userLogout, userRegistration } from '@/api'
+import { getMe, googleOAuth, userLogin, userLogout, userRegistration, verifyAccount } from '@/api'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import React from 'react'
 
@@ -7,6 +7,14 @@ export function useLogin(){
   return (
     useMutation({
         mutationFn : userLogin
+    })
+  )
+};
+
+export function useVerifyAccount(){
+  return (
+    useMutation({
+        mutationFn : verifyAccount
     })
   )
 };
