@@ -36,8 +36,9 @@ import {
   MAX_FILE_SIZE_BYTES,
 } from "@/validation";
 import { formatFileSize } from "@/utils";
-import { DoctorApplicationData } from "@/types";
+//import { DoctorApplicationData } from "@/types";
 import { useApplyAsDoctor } from "@/hooks";
+import { DoctorApplicationData } from "@/types/doctor.type";
 
 //* Data signature
 // {
@@ -547,13 +548,13 @@ export default function DoctorApplyForm() {
                     <input
                       id="additional-file-field"
                       type="file"
-                      multiple
+                      multiple  //so that multiple files can be taken as input
                       className="sr-only"
                       name={field.name}
                       onChange={(e) => {
-                        const incoming = Array.from(e.target.files ?? []);
+                        const incoming = Array.from(e.target.files ?? []);//this captures newly selected files 
 
-                        if (incoming.length === 0) {
+                        if (incoming.length === 0) { //nothing is uploaded
                           return;
                         }
 
@@ -569,7 +570,7 @@ export default function DoctorApplyForm() {
                           return;
                         }
 
-                        field.handleChange([...files, ...incoming]);
+                        field.handleChange([...files, ...incoming]);//files is previously selected ones & incoming is newly selected ones
                       }}
                     />
                     {files.length > 0 && (
