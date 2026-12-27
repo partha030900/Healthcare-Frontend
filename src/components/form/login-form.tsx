@@ -14,6 +14,7 @@ import { Spinner } from "../ui/spinner";
 import { useLogin } from "@/hooks";
 import { GoogleLogin } from "@react-oauth/google";
 import GoogleLoginComponent from "../modules/google-login/GoogleLogin";
+import Link from "next/link";
 
 
 export default function LoginForm() {
@@ -146,6 +147,15 @@ export default function LoginForm() {
       <FieldSeparator>Or</FieldSeparator>
 
       <GoogleLoginComponent />
+    <div className="text-center text-sm text-muted-foreground">
+        Don&apos;t have an account?{" "}
+        <Link
+          href="/register"
+          className="font-medium underline underline-offset-4 hover:text-primary"
+        >
+          Register
+        </Link>
+      </div>
     </div>
   );
 }
