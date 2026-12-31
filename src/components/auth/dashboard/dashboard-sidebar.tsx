@@ -15,11 +15,11 @@ import {
 import Logo from "@/assets/svg/Logo";
 import { UserRole } from "@/types";
 import { adminRoutes, doctorRoutes, patientRoutes } from "@/routes";
-import { SidebarItems } from "@/types/sidebar.type";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SidebarItems } from "@/types/sidebar.type";
 
-const sidebarRoutes: Partial<Record<UserRole, SidebarItems>> = {
+const sidebarRoutes: Partial<Record<UserRole, SidebarItems>> = { //Partial is a utility type that makes all properties of a type optional
   SUPER_ADMIN: adminRoutes,
   ADMIN: adminRoutes,
   DOCTOR: doctorRoutes,
@@ -27,7 +27,7 @@ const sidebarRoutes: Partial<Record<UserRole, SidebarItems>> = {
 };
 
 export function DashboardSidebar({ role }: { role: UserRole }) {
-  const pathname = usePathname();
+  const pathname = usePathname(); //This is a Next.js hook that tells us which page the user is currently visiting.
   const routes: SidebarItems = sidebarRoutes[role] || [];
 
   console.log(pathname);
