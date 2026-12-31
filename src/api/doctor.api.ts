@@ -26,5 +26,5 @@ export function verifyDoctorAccount(payload: VerifyAccountPayload) {
 }
 
 export function getAllDoctors(){
-  
+  return apiClient("/doctor/all-doctors")
 }
