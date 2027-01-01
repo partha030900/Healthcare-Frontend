@@ -8,11 +8,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import DoctorReviewSheet from "./doctor-review-sheet";
-import { useGetAllDoctors } from "@/hooks";
+import { useGetAllDoctors,useSuspenseGetAllDoctors } from "@/hooks";
+import { DoctorParams, DoctorVerificationStatus } from "@/types";
 
-export default function DoctorApprovalTable() {
+interface Props extends DoctorParams{} //interface declaration must have a body, even if that body is empty
+
+
+export default function DoctorApprovalTable({verificationStatus}:Props) {
     
-  const {data,isPending} = useGetAllDoctors();
+  const {data} = useSuspenseGetAllDoctors({verificationStatus});
 
   const doctors = data?.data;
 

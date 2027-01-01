@@ -1,6 +1,6 @@
 import apiClient from "@/lib/apiClient";
-import { VerifyAccountPayload } from "@/types";
-import { DoctorApplicationPayload } from "@/types/doctor.type";
+import { ApiResponse, VerifyAccountPayload } from "@/types";
+import { Doctor, DoctorApplicationPayload, DoctorParams } from "@/types/doctor.type";
 
 export function applyAsDoctor(payload: DoctorApplicationPayload) {
   const formData = new FormData();
@@ -25,6 +25,8 @@ export function verifyDoctorAccount(payload: VerifyAccountPayload) {
   });
 }
 
-export function getAllDoctors(){
-  return apiClient("/doctor/all-doctors")
+export function getAllDoctors(params:DoctorParams){
+  return apiClient<ApiResponse<Doctor[]>>("/doctor/all-doctors",{
+    params  //params represents URL query parameters from ofetch
+  })
 }
