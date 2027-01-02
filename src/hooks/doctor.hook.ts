@@ -27,3 +27,9 @@ export function useSuspenseGetAllDoctors(params:DoctorParams){
     queryFn : () => getAllDoctors(params)
   })
 }
+
+export function useApproveDoctor(){
+  return useMutation({
+    mutationFn: approveDoctor
+  })
+}

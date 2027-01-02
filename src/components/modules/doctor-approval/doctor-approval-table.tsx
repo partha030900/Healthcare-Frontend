@@ -10,13 +10,14 @@ import {
 import DoctorReviewSheet from "./doctor-review-sheet";
 import { useGetAllDoctors,useSuspenseGetAllDoctors } from "@/hooks";
 import { DoctorParams, DoctorVerificationStatus } from "@/types";
+import { Dispatch, SetStateAction } from "react";
 
-interface Props extends DoctorParams{} //interface declaration must have a body, even if that body is empty
+interface Props extends DoctorParams{handleReview: Dispatch<SetStateAction<string>>}//A function that accepts either a string or a function that calculates a new string from the previous state
 
 
-export default function DoctorApprovalTable({verificationStatus}:Props) {
+export default function DoctorApprovalTable({handleReview, ...params}:Props) {
     
-  const {data} = useSuspenseGetAllDoctors({verificationStatus});
+  const {data} = useSuspenseGetAllDoctors(params);
 
   const doctors = data?.data;
 

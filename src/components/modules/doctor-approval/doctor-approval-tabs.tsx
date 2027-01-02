@@ -6,6 +6,7 @@ import { Suspense, useState } from "react";
 import DoctorApprovalTableLoading from "./doctor.approval.table.loading";
 import { DoctorParams, DoctorVerificationStatus } from "@/types";
 import { Input } from "@/components/ui/input";
+import DoctorReviewSheet from "./doctor-review-sheet";
 
 
 
@@ -16,6 +17,8 @@ export default function DoctorApprovalTabs() {
   ] 
 
   const [tab,setTab] = useState<"ALL"| DoctorVerificationStatus>("ALL")
+
+  const [selectedId,setSelectedId] = useState("")
 
   const queryParams: DoctorParams = {
     page : 1,
@@ -40,8 +43,11 @@ export default function DoctorApprovalTabs() {
         </Tabs>
       </div>
     <Suspense fallback={<p><DoctorApprovalTableLoading/></p>}>
-      <DoctorApprovalTable {...queryParams} />
+      <DoctorApprovalTable {...queryParams} handleReview={setSelectedId} />
     </Suspense>
+
+    <DoctorReviewSheet selectedId={selectedId} onClose={()=> setSelectedId("")}
+      {...queryParams}></DoctorReviewSheet>
       </>
   );
 }
